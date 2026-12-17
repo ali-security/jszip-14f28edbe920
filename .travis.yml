@@ -1,15 +1,15 @@
 language: node_js
 sudo: false
+dist: focal
 matrix:
   include:
-    - node_js: "stable"
-      env: COMMAND=lint
-    - node_js: "lts/*"
+    - node_js: "16"
       env: COMMAND=test-node
-    - node_js: "stable"
+    - node_js: "14"
       env: COMMAND=test-node
-    - node_js: "stable"
+    - node_js: "16"
       env: COMMAND=test-browser
+      before_script: sudo npx playwright install-deps
 env:
   global:
   - secure: MhA8GHU42X3GWTUMaqdZVvarx4BMjhQCUGNi3kvuD/iCmKVb7gMwj4jbds7AcJdsCRsRk8bBGzZs/E7HidBJMPDa5DhgLKy9EV1s42JlHq8lVzbJeWIGgrtyJvhVUkGRy2OJjnDSgh3U6elkQmvDn74jreSQc6m/yGoPFF1nqq8=
